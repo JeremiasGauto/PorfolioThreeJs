@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { gsap } from 'gsap';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,20 @@ import { RouterOutlet } from '@angular/router';
 })
 export class AppComponent {
   title = 'PorfolioThreeJs';
+
+
+  ngOnInit(): void {
+    // Verifica que la animación esté apuntando al selector correcto
+    gsap.fromTo('.box',
+      {
+        x: -500,  // Empieza fuera de la pantalla hacia la izquierda
+      },
+      {
+        x: 200,     // Mueve el texto hasta su posición original
+        duration: 2,
+        ease: 'power2.out',
+      }
+    );
+  }
 }
+
