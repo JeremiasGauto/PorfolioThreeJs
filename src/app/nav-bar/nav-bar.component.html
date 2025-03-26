@@ -1,0 +1,47 @@
+<nav
+  class="fixed top-0 left-0 w-full h-[12vh] bg-transparent z-50 flex justify-between items-center px-4 py-2 transition-opacity duration-300 ease-in-out">
+
+  <!-- LOGO -->
+  <div class="navbar-logo mt-20 sm:mt-6 md:mt-8">
+    <img src="/assets/LogoSF.png" alt="Logo" class="w-[15vw] sm:w-[120px] md:w-[150px] lg:w-[180px] xl:w-[200px]">
+  </div>
+
+  <!-- Contenedor del menú -->
+  <div class="flex items-center md:hidden">
+    <button id="hamburger" class="text-white text-3xl">
+      <span class="block w-8 h-1 bg-white mb-2"></span>
+      <span class="block w-8 h-1 bg-white mb-2"></span>
+      <span class="block w-8 h-1 bg-white"></span>
+    </button>
+  </div>
+
+  <!-- Links del navBar en pantallas medium-->
+  <ul id="navbar-links" class="md:flex md:gap-8 md:mr-[10vw] list-none hidden ">
+    <li><a href="#home"
+        class="text-white text-3xl font-bold transition-colors duration-300 ease-in-out hover:text-gray-400">Home</a>
+    </li>
+    <li><a href="#about"
+        class="text-white text-3xl font-bold transition-colors duration-300 ease-in-out hover:text-gray-400">About</a>
+    </li>
+    <li><a href="#courses"
+        class="text-white text-3xl font-bold transition-colors duration-300 ease-in-out hover:text-gray-400">Courses</a>
+    </li>
+    <li><a href="#experiences"
+        class="text-white text-3xl font-bold transition-colors duration-300 ease-in-out hover:text-gray-400">Experiences</a>
+    </li>
+    <li><a href="#contact"
+        class="text-white text-3xl font-bold transition-colors duration-300 ease-in-out hover:text-gray-400">Contact</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- Menú desplegable para pantallas pequeñas -->
+<div id="mobile-menu" class="md:hidden fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center">
+  <ul class="flex flex-col gap-6 text-white text-2xl">
+    <li><a href="#home" class="hover:text-gray-400">Home</a></li>
+    <li><a href="#about" class="hover:text-gray-400">About</a></li>
+    <li><a href="#courses" class="hover:text-gray-400">Courses</a></li>
+    <li><a href="#experiences" class="hover:text-gray-400">Experiences</a></li>
+    <li><a href="#contact" class="hover:text-gray-400">Contact</a></li>
+  </ul>
+</div>
