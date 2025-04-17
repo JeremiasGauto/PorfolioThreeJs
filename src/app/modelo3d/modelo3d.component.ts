@@ -22,29 +22,35 @@ export class Modelo3dComponent implements AfterViewInit {
 
   constructor() {
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x333333);
+    //this.scene.background = new THREE.Color(0x333333);
 
     const floorGeometry = new THREE.CircleGeometry(10, 64); // Radio 10
     const floorMaterial = new THREE.MeshStandardMaterial({
-      color: 0x333333,
-      metalness: 1
+      color: 0xffffff,
+      metalness: 0.5,
+      roughness: 0.1,
+      transparent: true,
+      opacity: 0.003
     });
+    
     const floor = new THREE.Mesh(floorGeometry, floorMaterial);
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = 0;
     floor.receiveShadow = true;
     this.scene.add(floor);
+    floor.visible = true;
+    floorMaterial.depthWrite = false;
 
     // Cámara inicial
     this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.05, 100);
 
     // Renderizador
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(window.devicePixelRatio);
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.VSMShadowMap;
-    this.renderer.setClearColor(0xFEF5EA); // Color de fondo
+    this.renderer.setClearColor(0x000000, 0); // Color de fondo
 
     // Agregar luces
     this.addLights();
@@ -76,10 +82,12 @@ export class Modelo3dComponent implements AfterViewInit {
     const ambientLight = new THREE.AmbientLight(0x404040, 10);
     this.scene.add(ambientLight);
 
-    // Luz direccional
-    const directionalLight = new THREE.DirectionalLight(0xFEF5EA, 15); // Intención de luz más tenue
+    const directionalLight = new THREE.DirectionalLight(0xFEF5EA, 15);
     directionalLight.position.set(7, 5, 5);
     directionalLight.castShadow = true;
+    directionalLight.shadow.mapSize.width = 1024;
+    directionalLight.shadow.mapSize.height = 1024;
+    directionalLight.shadow.normalBias = 0.01;
     this.scene.add(directionalLight);
   }
 
@@ -92,12 +100,16 @@ export class Modelo3dComponent implements AfterViewInit {
           console.log('Modelo cargado:', gltf); // Añade este log
           this.model = gltf.scene; // Guardamos el modelo cargado
           this.scene.add(this.model);
+          this.model.position.y = 0;
+          
 
           this.model.traverse((child: any) => {
             if ((child as THREE.Mesh).isMesh) {
               child.castShadow = true;
               child.receiveShadow = true;
               // Aquí NO necesitas asignar materiales si ya vienen definidos en el modelo
+
+              
             }
           });
 
@@ -113,6 +125,7 @@ export class Modelo3dComponent implements AfterViewInit {
       );
     });
   }
+  
 
   // Función para animar el zoom y la rotación del modelo
   animateZoomAndRotation(): void {
