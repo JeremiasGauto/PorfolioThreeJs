@@ -4,6 +4,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import gsap from 'gsap'; // Importamos GSAP
 
+
+
 @Component({
   selector: 'app-modelo3d',
   templateUrl: './modelo3d.component.html',
@@ -30,7 +32,7 @@ export class Modelo3dComponent implements AfterViewInit {
       metalness: 0.5,
       roughness: 0.1,
       transparent: true,
-      opacity: 0.003
+      opacity: 0.0
     });
     
     const floor = new THREE.Mesh(floorGeometry, floorMaterial);

@@ -30,7 +30,7 @@
             "styles": [
               "src/styles.css"
             ],
-            "scripts": []
+            "scripts": ["node_modules/vanta/dist/vanta.net.min.js"]
           },
           "configurations": {
             "production": {
@@ -88,7 +88,7 @@
             "styles": [
               "src/styles.css"
             ],
-            "scripts": []
+            "scripts": ["node_modules/vanta/dist/vanta.net.min.js"]
           }
         }
       }

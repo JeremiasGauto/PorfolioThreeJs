@@ -1,1 +1,12 @@
 @import "tailwindcss";
+.vanta-container {
+  background: rgba(255, 0, 0, 0.3); /* rojo translúcido */
+}
+
+.modelo-container {
+  border: 2px dashed blue;
+}
+
+.container2 {
+  border: 2px solid green;
+}

@@ -1,12 +1,21 @@
-.container2{
-      width: 100vw;
-  height: 100vh;
-  background: radial-gradient(
-    circle at 55% center,
-    rgba(255, 255, 255, 0.2),
-    rgb(49, 47, 47) 40%
-  ),
-  linear-gradient(to right, #0d0d0d, #1a1a1a);
-  overflow: hidden;
+.container2 {
+  background: none; /* Sin gradiente temporalmente */
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
 
+.vanta-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Fondo al fondo */
+}
+
+
+.container2 {
+  position: relative;
+  z-index: 1;
 }
