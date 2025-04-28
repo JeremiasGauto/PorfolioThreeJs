@@ -4,6 +4,6 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 2; /* Asegúrate que esté encima de Vanta */
-  pointer-events: none;
+  z-index: 10; /* Asegúrate que esté encima de Vanta */
+  
 }

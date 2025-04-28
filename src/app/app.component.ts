@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { gsap } from 'gsap';
 import { Modelo3dComponent } from './modelo3d/modelo3d.component';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
-import NET from 'vanta/dist/vanta.net.min';
+import FOG from 'vanta/dist/vanta.fog.min'
 import * as THREE from 'three';
 
 @Component({
@@ -21,7 +21,7 @@ export class AppComponent implements AfterViewInit {
    
     if (this.vantaRef) {
       console.log('Referencia al div de Vanta encontrada:', this.vantaRef.nativeElement);
-      this.vantaEffect = NET({
+      this.vantaEffect = FOG({
         el: this.vantaRef.nativeElement,
         THREE: THREE,
         mouseControls: true,
@@ -29,8 +29,12 @@ export class AppComponent implements AfterViewInit {
         gyroControls: false,
         minHeight: 200.00,
         minWidth: 200.00,
-        scale: 1.00,
-        scaleMobile: 1.00
+        highlightColor: 0xafafaf,
+        midtoneColor: 0xe000ff,
+        lowlightColor: 0xff1e,
+        blurFactor: 0.90,
+        speed: 3.60,
+        zoom: 3.00
       });
     }
   }

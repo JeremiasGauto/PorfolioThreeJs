@@ -1,5 +1,5 @@
 .container2 {
-  background: none; /* Sin gradiente temporalmente */
+  background-color: red; /* Sin gradiente temporalmente */
   overflow: visible;
   position: relative;
   z-index: 1;
@@ -11,11 +11,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1; /* Fondo al fondo */
+  z-index: -2; /* Fondo al fondo */
 }
 
 
-.container2 {
-  position: relative;
-  z-index: 1;
-}

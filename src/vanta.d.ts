@@ -18,3 +18,8 @@ declare module 'vanta/dist/vanta.globe.min' {
     const Globe: any;
     export = Globe;
 }
+
+declare module 'vanta/dist/vanta.fog.min' {
+    const FOG: any;
+    export = FOG;
+}

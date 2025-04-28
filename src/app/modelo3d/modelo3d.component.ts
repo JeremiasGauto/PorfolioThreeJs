@@ -28,11 +28,11 @@ export class Modelo3dComponent implements AfterViewInit {
 
     const floorGeometry = new THREE.CircleGeometry(10, 64); // Radio 10
     const floorMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      metalness: 0.5,
-      roughness: 0.1,
+      color: 0x333333,
+      metalness: 1,
+      roughness: 0.8,
       transparent: true,
-      opacity: 0.0
+      opacity: 1
     });
     
     const floor = new THREE.Mesh(floorGeometry, floorMaterial);
